@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #0e0e10;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #111;
+  border-bottom: 1px solid #2a2a2e;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 1.5rem;
+  color: #00d1ff;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #ccc;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #00d1ff;
+}
+
+/* ===== BOTÃO HAMBÚRGUER ===== */
+.menu-toggle {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #00d1ff;
+}
+
+/* ===== HEADER ===== */
+.header-content {
+  text-align: center;
+  padding: 2rem 1rem;
+  background: linear-gradient(90deg, #111, #1b1b1f);
+  border-bottom: 1px solid #2a2a2e;
+}
+
+.header-content h2 {
+  font-size: 2.3rem;
+  color: #00d1ff;
+}
+
+.header-content p {
+  color: #aaa;
+  margin-top: 0.5rem;
+}
+
+/* ===== GALLERY ===== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+  flex: 1;
+}
+
+.card {
+  background-color: #1b1b1f;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px #00d1ff55;
+}
+
+.card img,
+.card video {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-info {
+  padding: 1rem;
+}
+
+.card-info h2 {
+  font-size: 1.3rem;
+  color: #00d1ff;
+}
+
+.card-info p {
+  font-size: 0.9rem;
+  color: #ccc;
+  margin-top: 0.4rem;
+}
+
+/* EFEITO DE CLIQUE */
+.card:active {
+  transform: scale(0.97);
+  box-shadow: 0 0 20px #00d1ff99;
+}
+
+.card.click-effect::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #00d1ff44 10%, transparent 70%);
+  opacity: 0;
+  animation: clickFlash 0.4s ease-out;
+}
+
+@keyframes clickFlash {
+  0% { opacity: 0.8; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  border-top: 1px solid #2a2a2e;
+  color: #777;
+  background: #111;
+}
